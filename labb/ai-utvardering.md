@@ -35,12 +35,12 @@ _Obs: Vid omkörning gav modellen samma 6 punkter men med annan ordning och grup
 
 ## 3. Felanalysen
 
-|                                            |     |
-| ------------------------------------------ | --- |
-| Jobbet som blev rött                       |     |
-| Modellens förklaring, i en mening          |     |
-| Stämde den?                                |     |
-| Det vi behövde veta som inte stod i loggen |     |
+|                                            |                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jobbet som blev rött                       | Kvalitet (`npm run typecheck`, steget graphql-codegen)                                                                                                                                                                                                                                                                                      |
+| Modellens förklaring, i en mening          | Codegen avbröts eftersom `HomeView.vue` och `ToursView.vue` frågar efter `distanceM`, som inte finns på `Tour` i schemat.                                                                                                                                                                                                                   |
+| Stämde den?                                | Delvis. Symptomet och filerna var rätt, men orsaken var bara en av tre gissningar. Felet märktes i klienten, men orsakades i `api/src/graphql/schema.js`, där PR:en döpte om fältet till `distanceMeters` utan att ändra klientens queries. Modellen förklarade också Säkerhet, som är rött redan i mallen och inte har med PR:en att göra. |
+| Det vi behövde veta som inte stod i loggen | Diffen: att PR:en bytte namn på fältet i API-schemat. Loggen visar var felet märktes (klienten), inte var det orsakades (API:et). Och att Säkerhet redan är rött i mallen.                                                                                                                                                                  |
 
 ## Duellen
 
