@@ -23,13 +23,15 @@ _Obs: Vid omkörning gav modellen samma 6 punkter men med annan ordning och grup
 
 |                                                             | Antal tester | Gröna | Röda |
 | ----------------------------------------------------------- | ------------ | ----- | ---- |
-| Skrivna ur koden (`duration.ai.test.ts`)                    |              |       |      |
-| Skrivna ur specen (`duration.spec.test.ts`), före lagningen |              |       |      |
-| Skrivna ur specen, efter lagningen                          |              |       |      |
+| Skrivna ur koden (`duration.ai.test.ts`)                    | 22           | 22    | 0    |
+| Skrivna ur specen (`duration.spec.test.ts`), före lagningen | 36           | 25    | 11   |
+| Skrivna ur specen, efter lagningen                          | 36           | 36    | 0    |
 
 **Ett test som var rött av rätt skäl, och vad som var fel i koden:**
+"9 km medel tar 180 minuter" fick 165. Specen säger att tiden alltid avrundas uppåt, men koden använde `Math.round`, som avrundade 168,75 nedåt till 165. Lagat med `Math.ceil`. Samma sak med rasten: specen säger "15 km eller längre", men koden hade `>` i stället för `>=`.
 
 **Ett genererat test vi strök eller skrev om, och varför:**
+"lägger inte till paus för en guide på exakt 15 km" och modellen läste `> 15` i koden och trodde att det var meningen. Specen säger "15 km eller längre". Testet var alltså fel, inte koden efter lagningen, så vi strök det.
 
 ## 3. Felanalysen
 
